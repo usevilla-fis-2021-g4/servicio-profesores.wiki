@@ -39,12 +39,12 @@ Más o menos 2 días investigando y resolviendo problemas: 2 días.
 
 2. Cuando publicamos la parte de S3 inicialmente colocamos el key y el secret de amazon en el repositorio, en pocas horas amazon envió un email indicando que un secret key de la cuenta estaba expuesto en un repositorio público de github, así que lo pusieron en cuarentena, que quiere decir que le agregaron una política que inutilizaba ese key para acceder a S3, entonces intentamos pasar las variables como se pasó la de mongo atlas, se creó un secret en octeto, pero ahí nos conseguimos con el problema de cómo hacerle llegar ese secret al código.
 
-Después de algunas búsquedas nos dimos cuenta que la documentación en okteto parece estar incompleta porque realmente muchas de esas configuraciones son kubernetes y helm, así que empezamos a investigar en la documentación de kubernetes y helm y vimos que hay que crear la variable en el archivo values con un valor cualquier, pero esta puede ser sobreescrita con helm, entonces entendimos que el flujo del secret de octeto es:
+3. Después de algunas búsquedas nos dimos cuenta que la documentación en okteto parece estar incompleta porque realmente muchas de esas configuraciones son kubernetes y helm, así que empezamos a investigar en la documentación de kubernetes y helm y vimos que hay que crear la variable en el archivo values con un valor cualquier, pero esta puede ser sobreescrita con helm, entonces entendimos que el flujo del secret de octeto es:
 
-1. se crea el octeto secret
-2. se le pasa en octeto-pipeline mediante el uso de la opción –set
-3. se debe crear en el values.yaml
-4. se debe hacer referencia a values en api-deployment.yaml
+> 1. se crea el octeto secret
+> 2. se le pasa en octeto-pipeline mediante el uso de la opción –set
+> 3. se debe crear en el values.yaml
+> 4. se debe hacer referencia a values en api-deployment.yaml
 
 Más que aprender, recordamos que nunca se deben colocar datos sensibles en el repositorio.
 
