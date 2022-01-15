@@ -8,7 +8,7 @@ Adicionalmente hay 1 característica de aplicación avanzada que es enrutamiento
 
 ## Justificación  de  cómo han  ido  consiguiendo  cada  uno  de  los requisitos del microservicio.
 
-Primeramente se hizo todo lo de un microservicio básico para obtener 5 puntos. Esto se alcanzó siguiendo la serie de videos publicados por el profesor, pero utilizando clases en el frontend en lugar de hooks, según tutoriales de youtube, ya que nos pareció más ordenado. Cuando nos encontramos con algún problema primero investigamos en fuentes como stackoverflow o youtube. Hubo momentos donde fallaba a pesar de tener todo bien configurado así que pedimos ayuda al profesor.
+Primeramente se hizo todo lo de un microservicio básico para obtener 5 puntos con conexión a mongo atlas y despliegue automático en okteto. Esto se alcanzó siguiendo la serie de videos publicados por el profesor, pero utilizando clases en el frontend en lugar de hooks, según tutoriales de youtube, ya que nos pareció más ordenado. Cuando nos encontramos con algún problema primero investigamos en fuentes como stackoverflow o youtube. Hubo momentos donde fallaba a pesar de tener todo bien configurado así que pedimos ayuda al profesor.
 
 Después por cuestión de tiempo se decidió solo hacer 3 características avanzadas para llegar a 7 puntos.
 
