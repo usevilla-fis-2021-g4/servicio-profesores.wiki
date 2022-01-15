@@ -18,7 +18,7 @@ Después por cuestión de tiempo se decidió solo hacer 3 características avanz
 
 Después se decidió agregar una funcionalidad extra porque no estábamos seguros si el enrutamiento en el frontend común sería tomado en cuenta, así que decidimos hacer:
 
-4 - Carga de archivos en la nube de amazon S3.
+4. Carga de archivos en la nube de amazon S3.
 
 Después de eso nos dimos cuenta que el servicio de profesores es consumido por los otros microservicios pero el mismo no consume a nadie, así que, para satisfacer el requisito de consumir otros microservicios, decidimos crear el repositorio https://github.com/usevilla-fis-2021-g4/servicio-profesores-cliente que a su vez también sirve de ejemplo para las otras parejas de como consumir nuestro servicio.
 
@@ -35,16 +35,16 @@ Más o menos 2 días investigando y resolviendo problemas: 2 días.
 
 ## Conclusiones / Lecciones aprendidas.
 
-1 - Quisimos reutilizar el get que lista todos los profesores para que sirviera también para obtener un profesor por identificación, todo funcionaba bien, pero cuando estábamos haciendo la documentación con swagger nos mostró error ya que el get no debe recibir un requestBody, entonces tuvimos que hacer un método aparte solo para obtener profesor por identificación.
+1. Quisimos reutilizar el get que lista todos los profesores para que sirviera también para obtener un profesor por identificación, todo funcionaba bien, pero cuando estábamos haciendo la documentación con swagger nos mostró error ya que el get no debe recibir un requestBody, entonces tuvimos que hacer un método aparte solo para obtener profesor por identificación.
 
-2 - Cuando publicamos la parte de S3 inicialmente colocamos el key y el secret de amazon en el repositorio, en pocas horas amazon envió un email indicando que un secret key de la cuenta estaba expuesto en un repositorio público de github, así que lo pusieron en cuarentena, que quiere decir que le agregaron una política que inutilizaba ese key para acceder a S3, entonces intentamos pasar las variables como se pasó la de mongo atlas, se creó un secret en octeto, pero ahí nos conseguimos con el problema de cómo hacerle llegar ese secret al código.
+2. Cuando publicamos la parte de S3 inicialmente colocamos el key y el secret de amazon en el repositorio, en pocas horas amazon envió un email indicando que un secret key de la cuenta estaba expuesto en un repositorio público de github, así que lo pusieron en cuarentena, que quiere decir que le agregaron una política que inutilizaba ese key para acceder a S3, entonces intentamos pasar las variables como se pasó la de mongo atlas, se creó un secret en octeto, pero ahí nos conseguimos con el problema de cómo hacerle llegar ese secret al código.
 
 Después de algunas búsquedas nos dimos cuenta que la documentación en okteto parece estar incompleta porque realmente muchas de esas configuraciones son kubernetes y helm, así que empezamos a investigar en la documentación de kubernetes y helm y vimos que hay que crear la variable en el archivo values con un valor cualquier, pero esta puede ser sobreescrita con helm, entonces entendimos que el flujo del secret de octeto es:
 
-1 - se crea el octeto secret
-2 - se le pasa en octeto-pipeline mediante el uso de la opción –set
-3 - se debe crear en el values.yaml
-4 - se debe hacer referencia a values en api-deployment.yaml
+1. se crea el octeto secret
+2. se le pasa en octeto-pipeline mediante el uso de la opción –set
+3. se debe crear en el values.yaml
+4. se debe hacer referencia a values en api-deployment.yaml
 
 Más que aprender, recordamos que nunca se deben colocar datos sensibles en el repositorio.
 
