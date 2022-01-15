@@ -26,9 +26,9 @@ Después de eso nos dimos cuenta que el servicio de profesores es consumido por 
 
 1 día = 12 horas.
 
-Más o menos 1 día por cada lección, en realidad hubo lecciones que nos tomaron menos de 1 día, como la primera de instalar el entorno o la de autenticación, pero otras, las que tienen muchos videos, nos tomaron más de 1 día, así que lo redondeamos a 1 día por lección, total 8 días.
-Más o menos 1 día por cada característica avanzada: 3 días.
-Más o menos 2 días investigando y resolviendo problemas: 2 días.
+* Más o menos 1 día por cada lección, en realidad hubo lecciones que nos tomaron menos de 1 día, como la primera de instalar el entorno o la de autenticación, pero otras, las que tienen muchos videos, nos tomaron más de 1 día, así que lo redondeamos a 1 día por lección, total 8 días.
+* Más o menos 1 día por cada característica avanzada: 3 días.
+* Más o menos 2 días investigando y resolviendo problemas: 2 días.
 
 8 + 3 + 2 = 13 días.
 13 * 12 = 156 horas.
